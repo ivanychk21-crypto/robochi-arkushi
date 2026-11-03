@@ -33,8 +33,6 @@
   .meta-line{display:flex;gap:26px;flex-wrap:wrap;font-size:0.9rem;font-weight:700;color:var(--teal-dark);margin-bottom:16px;}
   .meta-blank{display:inline-block;border-bottom:2px dotted var(--teal);min-width:120px;height:1.1em;margin-left:4px;}
   .hero{display:flex;align-items:center;justify-content:center;gap:16px;text-align:center;margin-bottom:18px;}
-  .hero-photo{flex:0 0 auto;width:84px;height:84px;border-radius:14px;overflow:hidden;border:3px solid var(--teal-pale);box-shadow:0 2px 0 var(--teal-pale);}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block;}
   .hero-text{max-width:640px;}
   .hero-text h2{font-family:'Comfortaa',sans-serif;color:var(--teal-dark);font-size:1.4rem;margin:0 0 5px;}
   .hero-text h3{font-family:'Nunito',sans-serif;font-weight:700;color:var(--coral);font-size:0.96rem;margin:0;line-height:1.35;}
@@ -48,8 +46,54 @@
   .card-header h4{font-family:'Comfortaa',sans-serif;font-size:0.94rem;margin:0;font-weight:700;line-height:1.2;}
   .card-body{padding:12px 14px 14px;font-size:0.88rem;line-height:1.5;}
   .card-body p.instr{margin:0 0 8px;color:#3f524c;}
-  .q-item{margin-bottom:8px;}
-  .q-item .q-text{font-weight:700;margin-bottom:3px;}
+  .q-item{margin-bottom:10px;}
+  .q-item .q-text{font-weight:700;margin-bottom:4px;color:var(--ink);line-height:1.35;}
+
+  /* Inputs & Base Forms */
+  .ans-input{width:100%;border:1.6px solid var(--teal);border-radius:6px;padding:5px 8px;font-family:'Nunito',sans-serif;font-size:0.86rem;background:#FEFDF9;}
+  .ans-input-tiny{width:34px;border:1.6px solid var(--teal);border-radius:6px;padding:4px;text-align:center;font-weight:700;font-family:'Nunito',sans-serif;flex:0 0 auto;background:#FEFDF9;}
+  textarea.ans-input{resize:vertical;min-height:2.4em;}
+  .inline-blank{display:inline-block;width:110px;margin:0 4px;vertical-align:middle;}
+
+  /* Quiz Block Styling */
+  .quiz-block{display:flex;flex-direction:column;gap:12px;margin-bottom:8px;}
+  .quiz-item{background:#fbfbf9;border:1.4px solid #e2ebe6;border-radius:8px;padding:8px 10px;}
+  .quiz-q-text{font-size:0.88rem;font-weight:700;color:var(--ink);margin-bottom:7px;line-height:1.35;}
+  .quiz-q-img-wrap{margin:8px 0;text-align:center;}
+  .quiz-q-img{max-height:190px;max-width:100%;border-radius:8px;border:1px solid #d5e2dc;object-fit:contain;box-shadow:0 2px 6px rgba(0,0,0,0.06);background:#fff;display:inline-block;}
+  .quiz-interactive-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;}
+  @media (max-width: 580px){ .quiz-interactive-grid{ grid-template-columns: 1fr; } }
+  .quiz-chip-opt{display:flex;align-items:center;gap:8px;background:#fff;border:1.6px solid var(--line);border-radius:8px;padding:6px 10px;text-align:left;font-family:'Nunito',sans-serif;font-size:0.84rem;cursor:pointer;transition:all 0.15s ease;color:var(--ink);width:100%;}
+  .quiz-chip-opt:hover{border-color:var(--teal);background:var(--teal-pale);}
+  .quiz-chip-opt.selected{background:var(--teal);border-color:var(--teal-dark);color:#fff;}
+  .quiz-chip-opt.selected .quiz-chip-letter{background:#fff;color:var(--teal-dark);}
+  .quiz-chip-letter{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font-weight:900;font-size:0.78rem;flex:0 0 22px;}
+  .quiz-chip-text{flex:1;}
+
+  /* Multi-select Styling */
+  .multi-select-block{background:#fbfbf9;border:1.4px solid #e2ebe6;border-radius:8px;padding:10px;margin-bottom:8px;}
+  .multi-select-item{margin-bottom:12px;}
+  .ms-options-list{display:flex;flex-direction:column;gap:6px;}
+  .ms-opt-row{display:flex;align-items:flex-start;gap:8px;font-size:0.83rem;color:#33443e;}
+  .ms-opt-num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;border:1.5px solid var(--teal);color:var(--teal-dark);font-weight:800;font-size:0.75rem;flex:0 0 18px;background:#fff;}
+  .ms-opt-label{display:flex;align-items:center;gap:8px;background:#fff;border:1.4px solid var(--line);border-radius:6px;padding:6px 10px;font-size:0.84rem;cursor:pointer;user-select:none;transition:all 0.15s ease;}
+  .ms-opt-label:hover{background:var(--teal-pale);border-color:var(--teal);}
+  .ms-opt-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font-weight:800;font-size:0.75rem;flex:0 0 20px;}
+  .ms-opt-label input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px;cursor:pointer;}
+
+  /* Problem Question Styling */
+  .problem-box{background:#fcf9ee;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:8px;}
+  .problem-title{font-weight:800;font-size:0.86rem;color:#7a5a14;margin-bottom:4px;}
+  .problem-criteria{font-size:0.76rem;color:#8c7335;font-style:italic;margin-top:4px;}
+
+  /* Map and Visual Elements */
+  .image-task-slot, .map-task-slot{margin-bottom:10px;}
+  .img-preview-wrap{text-align:center;margin-bottom:8px;}
+  .image-task-img{max-width:100%;border-radius:8px;display:inline-block;border:1.6px solid var(--line);max-height:260px;object-fit:contain;}
+  .image-hint-note{font-size:0.78rem;color:#666;font-style:italic;margin-top:4px;}
+  .image-placeholder-inner{border:2px dashed var(--gold);border-radius:10px;background:#FBF7EC;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8a6d2e;font-size:0.82rem;text-align:center;padding:14px;}
+
+  /* Timeline & Matching */
   .timeline-vertical{position:relative;padding:2px 0;}
   .tl-row{display:flex;align-items:flex-start;gap:12px;position:relative;margin-bottom:12px;}
   .tl-row:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:-12px;width:2px;background:var(--teal-pale);}
@@ -60,6 +104,8 @@
   .match-item{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:0.86rem;}
   .match-num{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:0.76rem;}
   .excerpt{background:var(--teal-pale);border-left:4px solid var(--teal);padding:9px 13px;border-radius:6px;font-style:italic;margin-bottom:10px;font-size:0.87rem;}
+
+  /* Tables, Mindmap, Terms */
   table.gen-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
   table.gen-table th{background:var(--teal);color:#fff;padding:7px;text-align:left;font-family:'Comfortaa',sans-serif;font-size:0.76rem;}
   table.gen-table td{border:1.4px solid var(--teal-pale);padding:8px 7px;vertical-align:top;min-height:34px;}
@@ -80,10 +126,7 @@
   .disc-item{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-size:0.86rem;}
   .disc-item .dq{display:flex;gap:7px;} .disc-item .dot{color:var(--coral);font-weight:900;}
 
-  .ans-input{width:100%;border:1.6px solid var(--teal);border-radius:6px;padding:5px 8px;font-family:'Nunito',sans-serif;font-size:0.86rem;background:#FEFDF9;}
-  .ans-input-tiny{width:34px;border:1.6px solid var(--teal);border-radius:6px;padding:4px;text-align:center;font-weight:700;font-family:'Nunito',sans-serif;flex:0 0 auto;background:#FEFDF9;}
-  textarea.ans-input{resize:vertical;min-height:2em;}
-  .inline-blank{display:inline-block;width:110px;margin:0 4px;vertical-align:middle;}
+  /* Crossword */
   .crossword-grid{display:grid;gap:0;margin-bottom:12px;width:max-content;max-width:100%;}
   .cw-cell{background:#fff;border:1px solid var(--teal);position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;box-sizing:border-box;}
   .cw-cell.cw-empty{background:transparent;border:none;}
@@ -98,13 +141,13 @@
   .cw-clues b{color:var(--teal-dark);}
   .cw-clues ul{margin:4px 0 0;padding-left:16px;}
   .cw-clues li{margin-bottom:4px;}
-  .image-task-slot{margin-bottom:10px;}
-  .image-placeholder-inner{border:2px dashed var(--gold);border-radius:10px;background:#FBF7EC;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8a6d2e;font-size:0.82rem;text-align:center;padding:14px;}
-  .image-task-img{max-width:100%;border-radius:10px;display:block;border:2px solid var(--teal-pale);}
+
+  /* Citation */
   .cite-field{margin-top:4px;padding:6px 8px;background:#FBF7EC;border:1px dashed var(--gold);border-radius:6px;}
   .cite-label{display:block;font-size:0.72rem;color:#8a6d2e;font-weight:700;margin-bottom:3px;}
   .cite-input{width:100%;border:1.4px solid var(--gold);border-radius:5px;padding:4px 7px;font-family:'Nunito',sans-serif;font-size:0.78rem;font-style:italic;background:#fff;}
 
+  /* Confirmation */
   .confirm-card{background:#E7F5EE;border:3px solid var(--ok);border-radius:20px;padding:32px 28px;text-align:center;}
   .confirm-card h2{color:var(--teal-dark);font-family:'Comfortaa',sans-serif;margin:0 0 14px;font-size:1.4rem;}
   .confirm-card .code{font-family:'Comfortaa',sans-serif;font-size:2rem;font-weight:700;letter-spacing:4px;color:var(--teal-dark);background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:14px 20px;display:inline-block;margin:12px 0;}
@@ -122,7 +165,27 @@ const qs = new URLSearchParams(location.search);
 const WS_ID = qs.get('ws');
 const API_URL = qs.get('api') ? decodeURIComponent(qs.get('api')) : null;
 
-const typeIcons = { recall:"❓", timeline:"🕒", matching:"🧩", detective:"🔍", table:"📊", mindmap:"🧠", terms_list:"📖", discussion:"💬", sequence:"✅", truefalse:"⚖️", fillblank:"✏️", creative:"🖋️", image_task:"🖼️", crossword:"🔠" };
+const typeIcons = {
+  quiz: "🔘",
+  multi_select: "☑️",
+  matching: "🧩",
+  problem_question: "💡",
+  timeline: "🕒",
+  map_task: "🗺️",
+  image_task: "🖼️",
+  recall: "❓",
+  detective: "🔍",
+  table: "📊",
+  mindmap: "🧠",
+  terms_list: "📖",
+  discussion: "💬",
+  sequence: "✅",
+  truefalse: "⚖️",
+  fillblank: "✏️",
+  creative: "🖋️",
+  crossword: "🔠"
+};
+
 function esc(s){ if(s===undefined||s===null) return ""; const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; }
 const appEl = document.getElementById('app');
 
@@ -149,6 +212,117 @@ async function loadWorksheet(){
 }
 
 let CITATIONS_ENABLED = false;
+
+function normalizeQuizItems(block){
+  if(!block) return [];
+  if(Array.isArray(block.questions) && block.questions.length > 0 && typeof block.questions[0] === 'object'){
+    return block.questions.map((it, idx) => ({
+      question: it.question || it.q || it.text || `Тестове запитання ${idx+1}`,
+      options: Array.isArray(it.options) ? it.options : (it.choices || []),
+      answer: it.answer || it.correct || (block.answer_key && block.answer_key[idx]) || "",
+      imageUrl: it.imageUrl || it.image || it.imageData || (idx === 0 && block.questions.length === 1 ? (block.imageUrl || block.imageData || "") : ""),
+      imageData: it.imageData || (idx === 0 && block.questions.length === 1 ? (block.imageData || "") : "")
+    }));
+  }
+  if(Array.isArray(block.items) && block.items.length > 0){
+    return block.items.map((it, idx) => ({
+      question: typeof it === 'string' ? it : (it.question || it.q || `Тестове запитання ${idx+1}`),
+      options: it.options || (Array.isArray(block.options) ? block.options[idx] : []),
+      answer: it.answer || (block.answer_key && block.answer_key[idx]) || "",
+      imageUrl: (typeof it === 'object' && (it.imageUrl || it.image || it.imageData)) ? (it.imageUrl || it.image || it.imageData) : (idx === 0 && block.items.length === 1 ? (block.imageUrl || block.imageData || "") : ""),
+      imageData: (typeof it === 'object' && it.imageData) ? it.imageData : ""
+    }));
+  }
+  if(Array.isArray(block.questions)){
+    return block.questions.map((q, idx) => ({
+      question: typeof q === 'string' ? q : (q.question || q.q || `Тестове запитання ${idx+1}`),
+      options: (Array.isArray(block.options) && Array.isArray(block.options[idx])) ? block.options[idx] : (Array.isArray(block.options) ? block.options : []),
+      answer: (block.answer_key && block.answer_key[idx]) || "",
+      imageUrl: (typeof q === 'object' && (q.imageUrl || q.image || q.imageData)) ? (q.imageUrl || q.image || q.imageData) : (idx === 0 && block.questions.length === 1 ? (block.imageUrl || block.imageData || "") : ""),
+      imageData: (typeof q === 'object' && q.imageData) ? q.imageData : ""
+    }));
+  }
+  return [];
+}
+
+function formatQuizOpt(opt, optIdx){
+  const letters = ["А", "Б", "В", "Г", "Д", "Е"];
+  const l = letters[optIdx] || String(optIdx+1);
+  let txt = String(opt || "").trim();
+  txt = txt.replace(/^[А-ЯA-Z1-9][\)\.]\s*/i, '');
+  return { letter: l, text: txt };
+}
+
+function normalizeMultiSelectItems(block){
+  if(!block) return [];
+  if(Array.isArray(block.questions) && block.questions.length > 0 && typeof block.questions[0] === 'object'){
+    return block.questions.map((q, idx) => ({
+      question: q.question || q.q || q.title || `Завдання ${idx+1}`,
+      options: Array.isArray(q.options) ? q.options : (block.options || []),
+      answer_key: q.answer_key || q.answer || (Array.isArray(block.answer_key) ? block.answer_key[idx] : block.answer_key) || [],
+      imageUrl: q.imageUrl || q.imageData || q.image || ""
+    }));
+  }
+  return [{
+    question: block.question || block.title || "",
+    options: Array.isArray(block.options) ? block.options : [],
+    answer_key: block.answer_key || [],
+    imageUrl: block.imageUrl || block.imageData || block.image || ""
+  }];
+}
+
+function generateHistoricalMapSVG(block){
+  const width = 500, height = 290;
+  const rawMarkers = block ? (Array.isArray(block.markers) && block.markers.length > 0 ? block.markers : (Array.isArray(block.pins) && block.pins.length > 0 ? block.pins : null)) : null;
+  const markers = rawMarkers || [
+    { id: "1", label: "1", x: 230, y: 105, name: "Київ" },
+    { id: "2", label: "2", x: 290, y: 180, name: "Жовті Води" },
+    { id: "3", label: "3", x: 330, y: 215, name: "Запорозька Січ" }
+  ];
+
+  const markersSvg = markers.map(m => {
+    const x = Math.max(30, Math.min(470, Number(m.x) || 230));
+    const y = Math.max(30, Math.min(260, Number(m.y) || 105));
+    const label = esc(String(m.label || m.id || "•"));
+    const hint = esc(String(m.name || m.clue || ""));
+    return `
+    <g transform="translate(${x},${y})" class="map-pin-group">
+      <circle cx="0" cy="0" r="9.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.8"/>
+      <text x="0" y="3.5" font-size="10" font-weight="900" fill="#ffffff" text-anchor="middle">${label}</text>
+      ${hint ? `<title>${hint}</title>` : ''}
+    </g>`;
+  }).join('');
+
+  return `
+<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:260px;background:#fbf8ef;border:1.5px solid var(--teal);border-radius:8px;font-family:'Nunito',sans-serif;display:block;margin:0 auto;">
+  <path d="M 170,250 C 200,240 260,250 300,240 C 340,230 420,245 490,260 L 490,290 L 170,290 Z" fill="#d9edf7" opacity="0.85"/>
+  <text x="210" y="278" font-size="9.5" fill="#2d6987" font-style="italic" font-weight="700">ЧОРНЕ МОРЕ</text>
+  <text x="375" y="258" font-size="9" fill="#2d6987" font-style="italic" font-weight="700">АЗОВСЬКЕ МОРЕ</text>
+  <path d="M 50,110 C 70,80 120,70 170,75 C 220,50 280,50 330,65 C 380,60 430,80 470,100 C 485,130 460,180 440,210 C 400,225 360,230 330,225 C 320,245 310,270 290,285 C 270,280 270,250 250,245 C 220,245 190,240 180,225 C 140,220 100,210 80,185 C 60,170 45,140 50,110 Z" fill="#fcfbf7" stroke="var(--teal)" stroke-width="2"/>
+  <path d="M 275,250 C 290,248 310,255 315,270 C 310,285 285,288 275,275 Z" fill="#fcfbf7" stroke="var(--teal)" stroke-width="1.6"/>
+  <path d="M 235,55 Q 230,85 230,105 Q 232,130 255,140 Q 285,155 295,185 Q 320,200 330,215 Q 315,230 260,245 L 245,250" fill="none" stroke="#3b9ab8" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="262" y="152" font-size="8" fill="#1b6d85" font-weight="700">р. Дніпро</text>
+  <path d="M 70,120 Q 95,150 120,180 Q 150,205 180,235" fill="none" stroke="#5cb3cc" stroke-width="1.8" stroke-dasharray="3,1"/>
+  <text x="95" y="175" font-size="7.5" fill="#1b6d85">р. Дністер</text>
+  <path d="M 125,140 Q 170,170 205,210 Q 225,235 235,248" fill="none" stroke="#5cb3cc" stroke-width="1.8"/>
+  <text x="155" y="195" font-size="7.5" fill="#1b6d85">р. Пд. Буг</text>
+  <path d="M 290,65 Q 260,85 232,105" fill="none" stroke="#5cb3cc" stroke-width="1.5"/>
+  <text x="260" y="80" font-size="7" fill="#1b6d85">р. Десна</text>
+  <circle cx="230" cy="105" r="2.5" fill="#7a8f87"/><text x="215" y="102" font-size="7.5" fill="#4d5f58" font-weight="600">Київ</text>
+  <circle cx="70" cy="130" r="2.5" fill="#7a8f87"/><text x="52" y="128" font-size="7" fill="#4d5f58">Львів</text>
+  <circle cx="330" cy="215" r="2.5" fill="#7a8f87"/><text x="335" y="218" font-size="7.5" fill="#4d5f58" font-weight="600">Запорожжя</text>
+  ${markersSvg}
+  <g transform="translate(460, 32)">
+    <circle cx="0" cy="0" r="13" fill="#ffffff" stroke="var(--teal)" stroke-width="1" opacity="0.9"/>
+    <path d="M 0,-10 L 2.5,-2 L 9,0 L 2.5,2 L 0,10 L -2.5,2 L -9,0 L -2.5,-2 Z" fill="var(--teal)"/>
+    <text x="0" y="-12" font-size="6.5" font-weight="800" fill="var(--teal-dark)" text-anchor="middle">Пн</text>
+  </g>
+  <rect x="10" y="10" width="130" height="30" rx="4" fill="#ffffff" stroke="#cbd5d0" stroke-width="1" opacity="0.92"/>
+  <circle cx="22" cy="25" r="5" fill="#c0392b"/>
+  <text x="34" y="28" font-size="8" font-weight="700" fill="#2c3e50">Пункти завдань</text>
+</svg>`;
+}
+
 function renderCrosswordGrid(grid, bi){
   if(!grid || !grid.placements || grid.placements.length===0) return '<p class="instr">Кросворд недоступний.</p>';
   let gridHtml = `<div class="crossword-grid" style="grid-template-columns:repeat(${grid.width},26px);grid-template-rows:repeat(${grid.height},26px);">`;
@@ -171,9 +345,11 @@ function renderCrosswordGrid(grid, bi){
   const cluesHtml = `<div class="cw-clues"><div><b>По горизонталі:</b><ul>${across||'<li>—</li>'}</ul></div><div><b>По вертикалі:</b><ul>${down||'<li>—</li>'}</ul></div></div>`;
   return `<div class="cw-layout">${gridHtml}${cluesHtml}</div>`;
 }
+
 function citeFieldHTML(bi, i){
   return `<div class="cite-field"><span class="cite-label">📖 Звідки в тексті? (коротка фраза з параграфа, де це написано)</span><input type="text" class="ans-field cite-input" data-ans-id="b${bi}-${i}-cite" placeholder="Скопіюйте чи спишіть фразу з тексту"></div>`;
 }
+
 function renderInteractiveBlockBody(block, bi){
   switch(block.type){
     case "recall": return (block.questions||[]).map((q,i)=>{ const n=(block.answer_lines&&block.answer_lines[i])||1; const field = n<=1 ? `<input type="text" class="ans-field ans-input" data-ans-id="b${bi}-${i}">` : `<textarea rows="${n}" class="ans-field ans-input" data-ans-id="b${bi}-${i}"></textarea>`; return `<div class="q-item"><div class="q-text">${esc(q)}</div>${field}${CITATIONS_ENABLED?citeFieldHTML(bi,i):""}</div>`; }).join("");
@@ -189,21 +365,149 @@ function renderInteractiveBlockBody(block, bi){
     case "discussion": return (block.questions||[]).map((q,i)=>{ const n=(block.answer_lines&&block.answer_lines[i])||3; return `<div class="disc-item"><div class="dq"><span class="dot">•</span><span>${esc(q)}</span></div><textarea rows="${n}" class="ans-field ans-input" data-ans-id="b${bi}-${i}"></textarea></div>`; }).join("");
     case "sequence": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${(block.items||[]).map((it,i)=>`<div class="seq-item"><input type="text" maxlength="1" class="ans-field ans-input-tiny" data-ans-id="b${bi}-${i}"><span>${esc(it)}</span></div>`).join("")}`;
     case "truefalse": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${(block.statements||[]).map((s,i)=>`<div class="tf-item" data-ans-id="b${bi}-${i}" data-kind="choice"><span>${esc(s)}</span><span class="tf-opts"><span class="tf-choice" data-value="так" onclick="toggleChoice(this)">Так</span><span class="tf-choice" data-value="ні" onclick="toggleChoice(this)">Ні</span></span></div>`).join("")}`;
-    case "fillblank": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${(block.sentences||[]).map((s,i)=>{ const ans=(block.answer_key&&block.answer_key[i])||""; const w= ans ? Math.max(9, Math.min(28, ans.length+4)) : 14; return `<div class="q-item"><div class="q-text">${esc(s).replace(/_{2,}/, `<input type="text" class="ans-field ans-input-tiny inline-blank" style="width:${w}ch;" data-ans-id="b${bi}-${i}">`)}</div></div>`; }).join("")}`;
+    case "fillblank": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${(block.sentences||[]).map((s,i)=>{
+      const ans=(block.answer_key&&block.answer_key[i])||"";
+      const w=Math.max(9, Math.min(28, ans.length+4));
+      const inputHtml = `<input type="text" class="ans-field ans-input-tiny inline-blank" style="width:${w}ch;" data-ans-id="b${bi}-${i}">`;
+      let textEsc = esc(s);
+      if(/_{2,}/.test(textEsc)) textEsc = textEsc.replace(/_{2,}/, inputHtml);
+      else if(/\[\.\.\.\]|\(\.\.\.\)|\.{3,}/.test(textEsc)) textEsc = textEsc.replace(/\[\.\.\.\]|\(\.\.\.\)|\.{3,}/, inputHtml);
+      else textEsc += " " + inputHtml;
+      return `<div class="q-item"><div class="q-text">${textEsc}</div></div>`;
+    }).join("")}`;
     case "creative": { const n=block.lines||6; return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}<textarea rows="${Math.max(4,n)}" class="ans-field ans-input" data-ans-id="b${bi}-creative" style="width:100%;"></textarea>`; }
-    case "crossword": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${renderCrosswordGrid(block.grid, bi)}`;
     case "image_task": {
-      const imgHtml = block.imageData
-        ? `<img src="${block.imageData}" class="image-task-img" alt="">`
-        : `<div class="image-placeholder-inner">🖼️<br>Зображення додасть вчитель</div>`;
-      return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}<div class="image-task-slot">${imgHtml}</div>${(block.questions||[]).map((q,i)=>{ const n=(block.answer_lines&&block.answer_lines[i])||2; return `<div class="q-item"><div class="q-text">${esc(q)}</div><textarea rows="${n}" class="ans-field ans-input" data-ans-id="b${bi}-${i}"></textarea></div>`; }).join("")}`;
+      const imgSrc = block.imageData || block.imageUrl;
+      const imgHtml = imgSrc
+        ? `<div class="img-preview-wrap"><img src="${esc(imgSrc)}" class="image-task-img" alt="${esc(block.image_hint||block.title||'')}">${block.image_hint?`<div class="image-hint-note">📌 ${esc(block.image_hint)}</div>`:""}</div>`
+        : `<div class="image-placeholder-inner"><span style="font-size:1.6rem;">🖼️</span><b>Візуальне історичне джерело</b>${block.image_hint?`<span style="font-size:0.75rem;color:#7a6524;">${esc(block.image_hint)}</span>`:""}</div>`;
+      const qs = Array.isArray(block.questions) ? block.questions : (block.question ? [block.question] : (Array.isArray(block.tasks) ? block.tasks : []));
+      const qHtml = qs.length > 0 ? qs.map((q,i)=>{
+        const n=(block.answer_lines&&block.answer_lines[i])||2;
+        return `<div class="q-item"><div class="q-text">${esc(q)}</div><textarea rows="${n}" class="ans-field ans-input" data-ans-id="b${bi}-${i}"></textarea></div>`;
+      }).join("") : `<div class="q-item"><textarea rows="2" class="ans-field ans-input" data-ans-id="b${bi}-0" placeholder="Ваша відповідь до завдання"></textarea></div>`;
+      return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}<div class="image-task-slot">${imgHtml}</div>${qHtml}`;
     }
-    default: return "";
+    case "map_task": {
+      const imgSrc = block.imageData || block.imageUrl;
+      const mapHtml = (imgSrc && !block.useSvg)
+        ? `<div class="img-preview-wrap"><img src="${esc(imgSrc)}" class="image-task-img" alt="Картосхема">${block.map_query?`<div class="image-hint-note">🗺️ ${esc(block.map_query)}</div>`:""}</div>`
+        : generateHistoricalMapSVG(block);
+      const qs = Array.isArray(block.questions) ? block.questions : (block.question ? [block.question] : (Array.isArray(block.tasks) ? block.tasks : []));
+      const qHtml = qs.length > 0 ? qs.map((q,i)=>{
+        const n=(block.answer_lines&&block.answer_lines[i])||2;
+        return `<div class="q-item"><div class="q-text">${esc(q)}</div><textarea rows="${n}" class="ans-field ans-input" data-ans-id="b${bi}-${i}"></textarea></div>`;
+      }).join("") : `<div class="q-item"><textarea rows="2" class="ans-field ans-input" data-ans-id="b${bi}-0" placeholder="Ваша відповідь до завдання"></textarea></div>`;
+      return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}<div class="map-task-slot">${mapHtml}</div>${qHtml}`;
+    }
+    case "crossword": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${renderCrosswordGrid(block.grid, bi)}`;
+    case "quiz": {
+      const items = normalizeQuizItems(block);
+      return `${block.instruction ? `<p class="instr">${esc(block.instruction)}</p>` : ""}
+        <div class="quiz-block">
+          ${items.map((it, qi) => {
+            const qid = `b${bi}-${qi}`;
+            const qImg = it.imageUrl || it.imageData || it.image;
+            return `<div class="quiz-item" data-ans-id="${qid}" data-kind="choice">
+              <div class="quiz-q-text"><b>${qi+1}.</b> ${esc(it.question)}</div>
+              ${qImg ? `<div class="quiz-q-img-wrap"><img src="${esc(qImg)}" class="quiz-q-img" alt="Зображення до запитання"></div>` : ""}
+              <div class="quiz-interactive-grid">
+                ${(it.options||[]).map((opt, oi) => {
+                  const fo = formatQuizOpt(opt, oi);
+                  return `<button type="button" class="quiz-chip-opt" data-ans-id="${qid}" data-val="${fo.letter}" onclick="selectQuizChip(this)">
+                    <span class="quiz-chip-letter">${fo.letter}</span>
+                    <span class="quiz-chip-text">${esc(fo.text)}</span>
+                  </button>`;
+                }).join("")}
+              </div>
+              <input type="hidden" class="ans-field" data-ans-id="${qid}">
+            </div>`;
+          }).join("")}
+        </div>`;
+    }
+    case "multi_select": {
+      const items = normalizeMultiSelectItems(block);
+      return `${block.instruction ? `<p class="instr">${esc(block.instruction)}</p>` : ""}
+        <div class="multi-select-block" data-ans-id="b${bi}-0">
+          ${items.map((it, mi) => {
+            const qid = `b${bi}-${mi}`;
+            const opts = it.options || [];
+            const qImg = it.imageUrl || block.imageUrl || block.imageData || block.image;
+            const needCount = (Array.isArray(it.answer_key) && it.answer_key.length) || (opts.length <= 5 ? 2 : 3);
+            const countWord = needCount === 1 ? 'варіант' : (needCount < 5 ? 'варіанти' : 'варіантів');
+            return `<div class="multi-select-item" data-ans-id="${qid}" style="margin-bottom:${items.length > 1 ? '16px' : '0'};">
+              ${it.question ? `<div class="q-text" style="font-weight:700;margin-bottom:8px;">${items.length > 1 ? `<b>${mi+1}.</b> ` : ""}${esc(it.question)}</div>` : ""}
+              ${qImg ? `<div class="quiz-q-img-wrap"><img src="${esc(qImg)}" class="quiz-q-img" alt="Зображення до завдання"></div>` : ""}
+              <div class="ms-options-list">
+                ${opts.map((opt, oi) => {
+                  const num = String(oi + 1);
+                  let optText = String(opt).replace(/^[0-9]+[\)\.]\s*/, '');
+                  return `<label class="ms-opt-label">
+                    <input type="checkbox" value="${num}" onchange="toggleMultiSelect(this, '${qid}')">
+                    <span class="ms-opt-badge">${num}</span>
+                    <span>${esc(optText)}</span>
+                  </label>`;
+                }).join("")}
+              </div>
+              <div style="margin-top:8px;font-size:0.8rem;color:#666;">Потрібно обрати: <b>${needCount}</b> ${countWord}</div>
+              <input type="hidden" class="ans-field" data-ans-id="${qid}">
+            </div>`;
+          }).join("")}
+        </div>`;
+    }
+    case "problem_question": {
+      const n = block.lines || 6;
+      return `${block.instruction ? `<p class="instr">${esc(block.instruction)}</p>` : ""}
+        <div class="problem-box">
+          <div class="problem-title">💡 ${esc(block.question || block.title || "")}</div>
+          ${(block.criteria && Array.isArray(block.criteria)) ? `<div class="problem-criteria">Критерії оцінки: ${esc(block.criteria.join(' · '))}</div>` : ""}
+        </div>
+        <textarea rows="${Math.max(4, n)}" class="ans-field ans-input" data-ans-id="b${bi}-problem" style="width:100%;" placeholder="Введіть розгорнуту аргументовану відповідь..."></textarea>`;
+    }
+    default: {
+      const instr = block.instruction ? `<p class="instr">${esc(block.instruction)}</p>` : "";
+      const qs = Array.isArray(block.questions) ? block.questions : (block.question ? [block.question] : (Array.isArray(block.items) ? block.items : []));
+      if(qs.length > 0){
+        return instr + qs.map((q,i)=> `<div class="q-item"><div class="q-text">${esc(q)}</div><textarea rows="2" class="ans-field ans-input" data-ans-id="b${bi}-${i}"></textarea></div>`).join("");
+      }
+      return `${instr}<textarea rows="4" class="ans-field ans-input" data-ans-id="b${bi}-0" style="width:100%;"></textarea>`;
+    }
   }
 }
 
-function toggleChoice(el){ const p = el.parentElement; p.querySelectorAll('.tf-choice').forEach(c=>c.classList.remove('selected')); el.classList.add('selected'); }
+function selectQuizChip(btn){
+  const qid = btn.dataset.ansId;
+  const val = btn.dataset.val;
+  const parent = btn.closest('.quiz-item');
+  if(!parent) return;
+  parent.querySelectorAll('.quiz-chip-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const hiddenInput = parent.querySelector(`input.ans-field[data-ans-id="${qid}"]`);
+  if(hiddenInput){
+    hiddenInput.value = val;
+    hiddenInput.dispatchEvent(new Event('input', {bubbles:true}));
+  }
+}
+
+function toggleMultiSelect(cb, qid){
+  const container = cb.closest('.multi-select-item') || cb.closest('.multi-select-block');
+  if(!container) return;
+  const checked = Array.from(container.querySelectorAll('input[type=checkbox]:checked')).map(c => c.value);
+  const hidden = container.querySelector(`input.ans-field[data-ans-id="${qid}"]`);
+  if(hidden){
+    hidden.value = checked.join(', ');
+    hidden.dispatchEvent(new Event('input', {bubbles:true}));
+  }
+}
+
+function toggleChoice(el){
+  const p = el.parentElement;
+  p.querySelectorAll('.tf-choice').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+}
 window.toggleChoice = toggleChoice;
+window.selectQuizChip = selectQuizChip;
+window.toggleMultiSelect = toggleMultiSelect;
 
 let currentTopic = "";
 const SUBJECT_COLORS = {
@@ -211,6 +515,7 @@ const SUBJECT_COLORS = {
   computer_science: "--teal:#2E5C99;--teal-dark:#1E3D66;--teal-pale:#E2EAF5;--gold:#4FB0C9;--coral:#7B5FD1;"
 };
 function subjectStyleAttr(subject){ return SUBJECT_COLORS[subject] || SUBJECT_COLORS.history; }
+
 function renderWorksheet(data){
   CITATIONS_ENABLED = !!data.citationsEnabled;
   currentTopic = data.topic || "Робочий аркуш";
@@ -223,7 +528,7 @@ function renderWorksheet(data){
   appEl.innerHTML = `
     <div class="top-btn-row no-print"><button class="secondary" id="printBtn">🖨️ Друк / PDF</button><button class="primary" id="submitBtn">✅ Здати роботу</button></div>
     <div class="sheet" id="sheet" style="${subjectStyleAttr(data.subject)}">
-      <div class="meta-line"><span>Дата <span class="meta-blank"></span></span><span>Прізвище, ім'я <input type="text" class="ans-input" id="studentNameField" style="min-width:220px;display:inline-block;width:auto;"></span></div>
+      <div class="meta-line"><span>Дата <span class="meta-blank"></span></span><span>Прізвище, ім'я <input type="text" class="ans-input" id="studentNameField" style="min-width:220px;display:inline-block;width:auto;" placeholder="Введіть прізвище та ім'я"></span></div>
       <div class="hero"><div class="hero-text"><h2>${esc(data.topic||"Робочий аркуш")}</h2>${data.subtitle?`<h3>${esc(data.subtitle)}</h3>`:""}</div></div>
       <div class="divider"></div><div class="columns">${cardsHtml}</div>${wideHtml}
     </div>`;
@@ -244,8 +549,9 @@ async function submitWork(){
     else if(el.tagName==='TEXTAREA' || el.tagName==='INPUT'){ answers[id] = el.value.trim(); }
   });
   sheetEl.querySelectorAll('[data-kind="choice"]').forEach(function(box){
-    const id = box.dataset.ansId; const sel = box.querySelector('.tf-choice.selected');
-    answers[id] = sel ? sel.dataset.value : "";
+    const id = box.dataset.ansId;
+    const sel = box.querySelector('.tf-choice.selected');
+    if(sel){ answers[id] = sel.dataset.value; }
   });
 
   const submitBtn = document.getElementById('submitBtn');
@@ -257,7 +563,7 @@ async function submitWork(){
   try{
     const resp = await fetch(API_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids CORS preflight with Apps Script
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
     const result = await resp.json();
