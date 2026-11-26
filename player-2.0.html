@@ -365,16 +365,29 @@ function renderInteractiveBlockBody(block, bi){
     case "discussion": return (block.questions||[]).map((q,i)=>{ const n=(block.answer_lines&&block.answer_lines[i])||3; return `<div class="disc-item"><div class="dq"><span class="dot">•</span><span>${esc(q)}</span></div><textarea rows="${n}" class="ans-field ans-input" data-ans-id="b${bi}-${i}"></textarea></div>`; }).join("");
     case "sequence": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${(block.items||[]).map((it,i)=>`<div class="seq-item"><input type="text" maxlength="1" class="ans-field ans-input-tiny" data-ans-id="b${bi}-${i}"><span>${esc(it)}</span></div>`).join("")}`;
     case "truefalse": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${(block.statements||[]).map((s,i)=>`<div class="tf-item" data-ans-id="b${bi}-${i}" data-kind="choice"><span>${esc(s)}</span><span class="tf-opts"><span class="tf-choice" data-value="так" onclick="toggleChoice(this)">Так</span><span class="tf-choice" data-value="ні" onclick="toggleChoice(this)">Ні</span></span></div>`).join("")}`;
-    case "fillblank": return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${(block.sentences||[]).map((s,i)=>{
-      const ans=(block.answer_key&&block.answer_key[i])||"";
-      const w=Math.max(9, Math.min(28, ans.length+4));
-      const inputHtml = `<input type="text" class="ans-field ans-input-tiny inline-blank" style="width:${w}ch;" data-ans-id="b${bi}-${i}">`;
-      let textEsc = esc(s);
-      if(/_{2,}/.test(textEsc)) textEsc = textEsc.replace(/_{2,}/, inputHtml);
-      else if(/\[\.\.\.\]|\(\.\.\.\)|\.{3,}/.test(textEsc)) textEsc = textEsc.replace(/\[\.\.\.\]|\(\.\.\.\)|\.{3,}/, inputHtml);
-      else textEsc += " " + inputHtml;
-      return `<div class="q-item"><div class="q-text">${textEsc}</div></div>`;
-    }).join("")}`;
+    case "fillblank": {
+      let globalBlankIdx = 0;
+      const blankRegex = /_{2,}|\([_ ]{2,}\)|\[[_ ]{2,}\]|\[\.\.\.\]|\(\.\.\.\)|\.{3,}/g;
+      const sents = Array.isArray(block.sentences) ? block.sentences : (Array.isArray(block.items) ? block.items : (Array.isArray(block.texts) ? block.texts : []));
+      return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}${sents.map((s)=>{
+        let textEsc = esc(s);
+        let hasBlanks = false;
+        textEsc = textEsc.replace(blankRegex, ()=>{
+          hasBlanks = true;
+          const curIdx = globalBlankIdx++;
+          const ans = (block.answer_key && block.answer_key[curIdx]) || "";
+          const w = Math.max(9, Math.min(28, (ans ? String(ans).length : 6) + 4));
+          return `<input type="text" class="ans-field ans-input-tiny inline-blank" style="width:${w}ch;" data-ans-id="b${bi}-${curIdx}">`;
+        });
+        if(!hasBlanks){
+          const curIdx = globalBlankIdx++;
+          const ans = (block.answer_key && block.answer_key[curIdx]) || "";
+          const w = Math.max(9, Math.min(28, (ans ? String(ans).length : 6) + 4));
+          textEsc += ` <input type="text" class="ans-field ans-input-tiny inline-blank" style="width:${w}ch;" data-ans-id="b${bi}-${curIdx}">`;
+        }
+        return `<div class="q-item"><div class="q-text">${textEsc}</div></div>`;
+      }).join("")}`;
+    }
     case "creative": { const n=block.lines||6; return `${block.instruction?`<p class="instr">${esc(block.instruction)}</p>`:""}<textarea rows="${Math.max(4,n)}" class="ans-field ans-input" data-ans-id="b${bi}-creative" style="width:100%;"></textarea>`; }
     case "image_task": {
       const imgSrc = block.imageData || block.imageUrl;
