@@ -131,6 +131,10 @@
   .cw-cell{background:#fff;border:1px solid var(--teal);position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;box-sizing:border-box;}
   .cw-cell.cw-empty{background:transparent;border:none;}
   .cw-num{position:absolute;top:0px;left:1px;font-size:7px;color:var(--teal-dark);font-weight:700;line-height:1;}
+  
+  .cw-cell.cw-shaded{background:#cbd5e1!important;border:2px solid #000!important;}
+  .cw-input.cw-prefilled-input{color:#000!important;font-weight:900!important;font-size:1.02rem!important;cursor:default;pointer-events:none;}
+  .cw-char{color:#000!important;font-weight:900!important;font-size:1.02rem!important;text-align:center;}
   .cw-input{width:100%;height:100%;border:none;text-align:center;text-transform:uppercase;font-weight:700;font-size:0.82rem;background:transparent;padding:0;font-family:'Nunito',sans-serif;}
   .cw-clues{display:flex;gap:18px;flex-wrap:wrap;font-size:0.78rem;margin-top:4px;}
   .card-wide{break-inside:auto;margin-bottom:18px;}
@@ -323,17 +327,74 @@ function generateHistoricalMapSVG(block){
 </svg>`;
 }
 
+
+
+function normalizeSuppliedCrosswordGrid(grid){
+  if(!grid) return;
+  if(!grid.grid) grid.grid = {};
+  if(!grid.filled) grid.filled = {};
+  if(!grid.numByCell) grid.numByCell = {};
+
+  let maxR = 0, maxC = 0;
+  (grid.placements || []).forEach(p => {
+    const ans = String(p.answer || "").toUpperCase().replace(/[^А-ЯІЇЄҐA-ZЬ]/g, '');
+    p.answer = ans;
+    for(let k = 0; k < ans.length; k++){
+      const r = p.dir === 'across' ? p.row : p.row + k;
+      const c = p.dir === 'across' ? p.col + k : p.col;
+      grid.grid[r + ',' + c] = ans[k];
+      grid.filled[r + ',' + c] = true;
+      if(r > maxR) maxR = r;
+      if(c > maxC) maxC = c;
+    }
+    if(p.number !== undefined && !grid.numByCell[p.row + ',' + p.col]){
+      grid.numByCell[p.row + ',' + p.col] = p.number;
+    }
+  });
+
+  if(grid.prefilled){
+    Object.keys(grid.prefilled).forEach(k => {
+      grid.filled[k] = true;
+      grid.grid[k] = String(grid.prefilled[k]).toUpperCase();
+      const [r, c] = k.split(',').map(Number);
+      if(r > maxR) maxR = r;
+      if(c > maxC) maxC = c;
+    });
+  }
+
+  if(grid.shaded){
+    Object.keys(grid.shaded).forEach(k => {
+      grid.filled[k] = true;
+      const [r, c] = k.split(',').map(Number);
+      if(r > maxR) maxR = r;
+      if(c > maxC) maxC = c;
+    });
+  }
+
+  if(!grid.width || grid.width <= maxC) grid.width = maxC + 1;
+  if(!grid.height || grid.height <= maxR) grid.height = maxR + 1;
+}
+
 function renderCrosswordGrid(grid, bi){
-  if(!grid || !grid.placements || grid.placements.length===0) return '<p class="instr">Кросворд недоступний.</p>';
-  let gridHtml = `<div class="crossword-grid" style="grid-template-columns:repeat(${grid.width},26px);grid-template-rows:repeat(${grid.height},26px);">`;
+  if(!grid || (!grid.placements && !grid.grid)) return '<p class="instr">Кросворд недоступний.</p>';
+  normalizeSuppliedCrosswordGrid(grid);
+  const cellSz = (grid.width > 14 || grid.height > 14) ? 24 : 26;
+  let gridHtml = `<div class="crossword-grid" style="grid-template-columns:repeat(${grid.width},${cellSz}px);grid-template-rows:repeat(${grid.height},${cellSz}px);">`;
   for(let r=0;r<grid.height;r++){
     for(let c=0;c<grid.width;c++){
       const key = r+','+c;
-      const isFilled = grid.filled ? !!grid.filled[key] : false;
+      const isFilled = grid.filled ? !!grid.filled[key] : (grid.grid && grid.grid[key] !== undefined);
       if(isFilled){
         const num = grid.numByCell ? grid.numByCell[key] : null;
         const numHtml = num ? `<span class="cw-num">${num}</span>` : "";
-        gridHtml += `<div class="cw-cell">${numHtml}<input maxlength="1" class="ans-field cw-input" data-ans-id="b${bi}-r${r}-c${c}"></div>`;
+        const isShaded = grid.shaded && grid.shaded[key];
+        const prefillChar = grid.prefilled ? grid.prefilled[key] : null;
+        const cellClass = `cw-cell${isShaded ? ' cw-shaded' : ''}`;
+        if(prefillChar){
+          gridHtml += `<div class="${cellClass}">${numHtml}<input maxlength="1" class="ans-field cw-input cw-prefilled-input" value="${esc(prefillChar)}" readonly data-ans-id="b${bi}-r${r}-c${c}"></div>`;
+        }else{
+          gridHtml += `<div class="${cellClass}">${numHtml}<input maxlength="1" class="ans-field cw-input" data-ans-id="b${bi}-r${r}-c${c}"></div>`;
+        }
       }else{
         gridHtml += `<div class="cw-cell cw-empty"></div>`;
       }
@@ -345,6 +406,7 @@ function renderCrosswordGrid(grid, bi){
   const cluesHtml = `<div class="cw-clues"><div><b>По горизонталі:</b><ul>${across||'<li>—</li>'}</ul></div><div><b>По вертикалі:</b><ul>${down||'<li>—</li>'}</ul></div></div>`;
   return `<div class="cw-layout">${gridHtml}${cluesHtml}</div>`;
 }
+
 
 function citeFieldHTML(bi, i){
   return `<div class="cite-field"><span class="cite-label">📖 Звідки в тексті? (коротка фраза з параграфа, де це написано)</span><input type="text" class="ans-field cite-input" data-ans-id="b${bi}-${i}-cite" placeholder="Скопіюйте чи спишіть фразу з тексту"></div>`;
