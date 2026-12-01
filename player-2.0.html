@@ -337,18 +337,31 @@ function normalizeSuppliedCrosswordGrid(grid){
 
   let maxR = 0, maxC = 0;
   (grid.placements || []).forEach(p => {
+    const rawDir = String(p.dir || 'across').toLowerCase();
+    p.dir = (rawDir.startsWith('d') || rawDir.startsWith('v') || rawDir.includes('верт')) ? 'down' : 'across';
     const ans = String(p.answer || "").toUpperCase().replace(/[^А-ЯІЇЄҐA-ZЬ]/g, '');
     p.answer = ans;
-    for(let k = 0; k < ans.length; k++){
-      const r = p.dir === 'across' ? p.row : p.row + k;
-      const c = p.dir === 'across' ? p.col + k : p.col;
-      grid.grid[r + ',' + c] = ans[k];
+    const len = ans.length || Number(p.length) || 0;
+    for(let k = 0; k < len; k++){
+      const r = p.dir === 'across' ? Number(p.row) : Number(p.row) + k;
+      const c = p.dir === 'across' ? Number(p.col) + k : Number(p.col);
+      if(ans[k]) grid.grid[r + ',' + c] = ans[k];
       grid.filled[r + ',' + c] = true;
       if(r > maxR) maxR = r;
       if(c > maxC) maxC = c;
     }
-    if(p.number !== undefined && !grid.numByCell[p.row + ',' + p.col]){
-      grid.numByCell[p.row + ',' + p.col] = p.number;
+    if(p.number !== undefined && p.row !== undefined && p.col !== undefined){
+      const ck = Number(p.row) + ',' + Number(p.col);
+      if(!grid.numByCell[ck]) grid.numByCell[ck] = p.number;
+    }
+  });
+
+  Object.keys(grid.filled).forEach(k => {
+    if(!grid.filled[k]) return;
+    const parts = k.split(',').map(Number);
+    if(parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])){
+      if(parts[0] > maxR) maxR = parts[0];
+      if(parts[1] > maxC) maxC = parts[1];
     }
   });
 
